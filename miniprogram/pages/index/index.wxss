@@ -1,0 +1,253 @@
+.page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 40rpx;
+  box-sizing: border-box;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(43, 214, 192, 0.12), transparent 60%),
+    radial-gradient(90% 60% at 50% 100%, rgba(79, 216, 255, 0.08), transparent 62%),
+    #05090f;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 50%;
+  color: #4fd8ff;
+  border: 2rpx solid rgba(79, 216, 255, 0.5);
+  margin-right: 14rpx;
+  font-size: 26rpx;
+}
+
+.bname {
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.bsub {
+  font-size: 18rpx;
+  color: #7f93ab;
+  margin-top: 4rpx;
+}
+
+.upd {
+  font-size: 20rpx;
+  color: #6d829b;
+}
+
+/* 日历 */
+.cal {
+  white-space: nowrap;
+  margin-bottom: 18rpx;
+}
+
+.cal-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 88rpx;
+  height: 104rpx;
+  margin-right: 10rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(126, 186, 255, 0.14);
+  background: rgba(10, 18, 30, 0.72);
+}
+
+.cal-cell.on {
+  border-color: rgba(43, 214, 192, 0.7);
+  background: linear-gradient(180deg, rgba(43, 214, 192, 0.22), rgba(79, 216, 255, 0.08));
+}
+
+.cal-cell.today .cd {
+  color: #4fd8ff;
+}
+
+.cw {
+  font-size: 18rpx;
+  color: #7f93ab;
+}
+
+.cd {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin: 4rpx 0 2rpx;
+}
+
+.cl {
+  font-size: 16rpx;
+  color: #6d829b;
+}
+
+/* 筛选 */
+.filters {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.chip {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  font-size: 24rpx;
+  color: #8ea3ba;
+  border-radius: 12rpx;
+  margin-right: 10rpx;
+  border: 1rpx solid transparent;
+}
+
+.chip:last-child {
+  margin-right: 0;
+}
+
+.chip-on {
+  color: #06121f;
+  background: #4fd8ff;
+  font-weight: 600;
+}
+
+/* 列表 */
+.list {
+  margin-top: 6rpx;
+}
+
+.hint {
+  padding: 60rpx 10rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #7f93ab;
+}
+
+.hint.err {
+  color: #ff8f9e;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 16rpx;
+  margin-bottom: 12rpx;
+  border-radius: 18rpx;
+  border: 1rpx solid rgba(126, 186, 255, 0.14);
+  background: rgba(12, 22, 38, 0.82);
+}
+
+.it-l {
+  width: 92rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.t {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.rel {
+  font-size: 18rpx;
+  color: #6d829b;
+  margin-top: 2rpx;
+}
+
+.it-m {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12rpx;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  font-size: 19rpx;
+  color: #7f93ab;
+}
+
+.dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+}
+
+.lg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 320rpx;
+}
+
+.live {
+  margin-left: 10rpx;
+  font-size: 17rpx;
+  color: #ff4f6e;
+  border: 1rpx solid rgba(255, 79, 110, 0.5);
+  border-radius: 999rpx;
+  padding: 0 8rpx;
+}
+
+.teams {
+  margin: 6rpx 0 4rpx;
+  font-size: 27rpx;
+  color: #eaf6ff;
+  line-height: 1.35;
+}
+
+.vs {
+  color: #5f748c;
+  font-size: 20rpx;
+  margin: 0 6rpx;
+}
+
+.ven {
+  font-size: 19rpx;
+  color: #6d829b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+.it-r {
+  width: 118rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.sc {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #dff3ff;
+}
+
+.sc-live {
+  color: #ff6b82;
+}
+
+.st {
+  font-size: 18rpx;
+  color: #6d829b;
+  margin-top: 2rpx;
+}
+
+.foot {
+  margin-top: 26rpx;
+  text-align: center;
+  font-size: 18rpx;
+  color: #55687e;
+}

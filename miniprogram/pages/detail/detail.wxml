@@ -1,0 +1,56 @@
+<view class="page" wx:if="{{ev}}">
+  <view class="top">
+    <view class="meta">
+      <text class="dot" style="background:{{color}}"></text>
+      <text class="lg">{{ev.league}}</text>
+      <text class="sp">{{sportName}}</text>
+    </view>
+    <view class="score-row">
+      <view class="team">{{ev.home}}</view>
+      <view class="score mono {{ev.state === 'in' ? 'live' : ''}}">
+        <block wx:if="{{ev.hs !== '' && ev.as !== ''}}">{{ev.hs}} : {{ev.as}}</block>
+        <block wx:else>VS</block>
+      </view>
+      <view class="team away">{{ev.away}}</view>
+    </view>
+    <view class="state">{{ev.detail}}</view>
+  </view>
+
+  <!-- 乒乓球盘分 -->
+  <view wx:if="{{ev.boards && ev.boards.length}}" class="card sec">
+    <view class="sec-h">各盘比分 · BOARDS</view>
+    <view class="boards">
+      <view wx:for="{{ev.boards}}" wx:key="index" class="board">
+        <text class="bi">第{{index + 1}}盘</text>
+        <text class="bv mono">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 羽毛球局分 -->
+  <view wx:if="{{ev.sets && ev.sets.length}}" class="card sec">
+    <view class="sec-h">各局比分 · GAMES</view>
+    <view class="sets">
+      <text wx:for="{{ev.sets}}" wx:key="index" class="set mono">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card sec">
+    <view class="sec-h">时间与地点</view>
+    <view class="kv"><text class="k">开球</text><text class="v">北京 {{rel}} {{time}}</text></view>
+    <view class="kv" wx:if="{{ev.city}}"><text class="k">城市</text><text class="v">{{ev.city}}</text></view>
+    <view class="kv" wx:if="{{ev.venue}}"><text class="k">场馆</text><text class="v">{{ev.venue}}</text></view>
+    <view class="kv" wx:if="{{ev.leagueSlug}}"><text class="k">赛事</text><text class="v">{{ev.leagueSlug}}</text></view>
+  </view>
+
+  <view class="card sec">
+    <view class="sec-h">转播与回放</view>
+    <view class="tv">足球：咪咕视频 / 爱奇艺体育 / CCTV5+；乒乓：CCTV5 / 央视频；羽毛球：CCTV5 / 央视频，具体以当天节目单为准。</view>
+    <view class="btns">
+      <button class="btn" bindtap="copyInfo">复制观赛信息</button>
+      <button class="btn ghost" bindtap="openSource">打开数据源</button>
+    </view>
+  </view>
+
+  <view class="tip">提示：小程序内暂不支持直接嵌入第三方播放器，可复制集锦链接到浏览器或 B 站观看。</view>
+</view>

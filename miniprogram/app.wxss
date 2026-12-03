@@ -1,0 +1,48 @@
+/* 环球赛场 · 全局样式（深色地球主题） */
+page {
+  background: #05090f;
+  color: #e8f4ff;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.card {
+  background: rgba(12, 22, 38, 0.86);
+  border: 1rpx solid rgba(126, 186, 255, 0.16);
+  border-radius: 20rpx;
+}
+
+.mono {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.dim {
+  color: #7f93ab;
+}
+
+.cyan {
+  color: #4fd8ff;
+}
+
+.amber {
+  color: #ffb547;
+}
+
+.pink {
+  color: #ff6ea9;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

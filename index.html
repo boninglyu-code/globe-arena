@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>环球赛场 · GLOBE ARENA</title>
+<meta name="description" content="足球、乒乓球、羽毛球全球赛事 3D 地球实时看板：今日赛程、实时比分、精彩回放。" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<canvas id="globe"></canvas>
+<div class="vignette"></div>
+<div class="grid-overlay"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="15" fill="none" stroke="url(#bm)" stroke-width="1.4"/>
+      <ellipse cx="24" cy="24" rx="6.4" ry="15" fill="none" stroke="url(#bm)" stroke-width="1"/>
+      <path d="M9.6 18.5h28.8M9.6 29.5h28.8" fill="none" stroke="url(#bm)" stroke-width="1"/>
+      <ellipse cx="24" cy="24" rx="20" ry="7" fill="none" stroke="url(#bm)" stroke-width=".8" opacity=".55" transform="rotate(-24 24 24)"/>
+      <circle cx="39.2" cy="13.6" r="2.1" fill="#4fd8ff"/>
+      <defs><linearGradient id="bm" x1="4" y1="42" x2="44" y2="6" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#2bd6c0"/><stop offset=".55" stop-color="#4fd8ff"/><stop offset="1" stop-color="#9f7bff"/>
+      </linearGradient></defs>
+    </svg>
+    <div class="brand-text">
+      <div class="brand-name">环球赛场</div>
+      <div class="brand-sub">GLOBE ARENA · WORLD SPORTS LIVE</div>
+    </div>
+  </div>
+
+  <div class="date-nav">
+    <button class="nav-arrow" id="prevDay" aria-label="前一天">‹</button>
+    <div class="date-core">
+      <div class="dn-main" id="dateMain">—</div>
+      <div class="dn-sub" id="dateSub">北京时间 · BEIJING</div>
+    </div>
+    <button class="nav-arrow" id="nextDay" aria-label="后一天">›</button>
+  </div>
+
+  <div class="top-right">
+    <nav class="viewnav" id="viewNav" aria-label="视图切换">
+      <button data-view="globe" class="on">地球</button>
+      <button data-view="board">全赛程</button>
+      <button data-view="feed">战报</button>
+    </nav>
+    <div class="live-chip" id="liveChip"><span class="pulse-dot"></span><span id="liveText">LIVE 0</span></div>
+    <button class="icon-btn" id="refreshBtn" title="刷新全球数据" aria-label="刷新">
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <div class="clock"><span id="clock">--:--:--</span><small>UTC+8</small></div>
+  </div>
+</header>
+<div class="cal-bar" id="calBar">
+  <button class="cal-arrow" id="calPrev" aria-label="上一周">‹</button>
+  <div class="cal-grid" id="calGrid"></div>
+  <button class="cal-today" id="calToday">今天</button>
+  <button class="cal-arrow" id="calNext" aria-label="下一周">›</button>
+</div>
+
+<aside class="panel panel-left">
+  <div class="p-head">
+    <span class="p-kicker" id="focusKicker">TONIGHT · 即刻</span>
+    <h2 id="focusTitle">全球焦点</h2>
+    <div class="focus-hint" id="focusHint">与右侧列表同步 · 点击看详情</div>
+  </div>
+
+  <div class="stats-row" id="statsRow">
+    <div class="stat"><b id="statEvents">0</b><span>场赛事</span></div>
+    <div class="stat"><b id="statCities">0</b><span>座城市</span></div>
+    <div class="stat"><b id="statLive">0</b><span>场直播</span></div>
+  </div>
+
+  <div class="focus-list" id="focusList"></div>
+
+  <div class="tv-block">
+    <span class="p-kicker">转播 · WHERE TO WATCH</span>
+    <div class="tv-links">
+      <a href="https://tv.cctv.com/live/cctv5/" target="_blank" rel="noopener">CCTV5 直播</a>
+      <a href="https://tv.cctv.com/live/cctv5plus/" target="_blank" rel="noopener">CCTV5+</a>
+      <a href="https://www.yangshipin.cn/" target="_blank" rel="noopener">央视频</a>
+      <a href="https://www.miguvideo.com/" target="_blank" rel="noopener">咪咕视频</a>
+      <a href="https://search.cctv.com/search.php?type=video&qtext=%E4%B9%92%E4%B9%93%E7%90%83" target="_blank" rel="noopener">央视集锦</a>
+    </div>
+  </div>
+  <div class="view-block">
+    <span class="p-kicker">视角 · CAMERA</span>
+    <div class="view-grid" id="viewGrid">
+      <button data-view="world" class="on">全球</button>
+      <button data-view="europe">欧洲</button>
+      <button data-view="asia">亚洲</button>
+      <button data-view="america">美洲</button>
+    </div>
+    <p class="view-hint">拖动旋转地球 · 滚轮缩放 · 点击光标查看赛事</p>
+  </div>
+
+  <div class="legend">
+    <span><i class="lg lg-fb"></i>足球</span>
+    <span><i class="lg lg-tt"></i>乒乓球</span>
+    <span><i class="lg lg-bd"></i>羽毛球</span>
+    <span><i class="lg lg-live"></i>进行中</span>
+  </div>
+</aside>
+
+<aside class="panel panel-right" id="schedulePanel">
+  <div class="p-head row">
+    <div>
+      <span class="p-kicker">SCHEDULE</span>
+      <h2 id="listTitle">今日赛程</h2>
+    </div>
+    <button class="tiny-btn" id="refreshMini">同步</button>
+  </div>
+
+  <div class="filters" id="filters">
+    <button data-sport="all" class="on">全部</button>
+    <button data-sport="football">足球</button>
+    <button data-sport="tabletennis">乒乓球</button>
+    <button data-sport="badminton">羽毛球</button>
+    <button class="cn-chip" id="chinaChip" title="只看有中国队参加的比赛">中国军团</button>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="upcoming" class="on">赛程</button>
+    <button data-tab="results">赛果</button>
+    <button data-tab="news">战报</button>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="p-foot">
+    <span id="sourceNote">数据源 ESPN</span>
+    <span id="updatedAt">—</span>
+  </div>
+</aside>
+
+  <div id="spot" aria-hidden="true">
+    <div id="spotLink" class="s-link"></div>
+    <div id="spotCard" class="s-card"></div>
+  </div>
+  <section class="detail" id="detail" aria-hidden="true" aria-label="赛事详情"></section>
+
+<div class="tooltip" id="tooltip" role="status"></div>
+
+<footer class="ticker">
+  <div class="ticker-label"><span class="pulse-dot"></span>LIVE FEED</div>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div>
+</footer>
+
+<div class="vmodal" id="vmodal" aria-hidden="true">
+  <div class="vbox">
+    <button class="vclose" id="vclose" aria-label="关闭">×</button>
+    <div class="vframe" id="vframe"></div>
+    <div class="vtitle" id="vtitle"></div>
+  </div>
+</div><div class="loader" id="loader">
+  <div class="loader-ring"><span></span></div>
+  <div class="loader-title">环球赛场</div>
+  <div class="loader-sub" id="loaderSub">正在接入全球赛场…</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data/land.js"></script>
+<script src="data/geo.js"></script>
+<script src="data/curated.js"></script>
+<script src="data/snapshot.js"></script>
+<script src="assets/globe.js"></script>
+<script src="assets/app.js"></script>
+<section id="boardView" class="boardview" aria-hidden="true"></section>
+<section id="feedView" class="feedview" aria-hidden="true"></section>
+</body>
+</html>

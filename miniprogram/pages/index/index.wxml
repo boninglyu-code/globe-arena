@@ -1,0 +1,78 @@
+<view class="page">
+  <!-- 顶部品牌 -->
+  <view class="head">
+    <view class="brand">
+      <view class="logo">◎</view>
+      <view>
+        <view class="bname">环球赛场</view>
+        <view class="bsub">GLOBE ARENA · 足球 / 乒乓 / 羽毛球</view>
+      </view>
+    </view>
+    <view class="upd mono">{{updated ? updated + ' 已同步' : '同步中'}}</view>
+  </view>
+
+  <!-- 块状日历 -->
+  <scroll-view class="cal" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      wx:for="{{days}}"
+      wx:key="offset"
+      class="cal-cell {{index === dayIndex ? 'on' : ''}} {{item.offset === 0 ? 'today' : ''}}"
+      data-idx="{{index}}"
+      bindtap="onTapDay"
+    >
+      <text class="cw">周{{item.w}}</text>
+      <text class="cd mono">{{item.d}}</text>
+      <text class="cl">{{item.label}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 项目筛选 -->
+  <view class="filters">
+    <view
+      wx:for="{{sports}}"
+      wx:key="key"
+      class="chip {{sport === item.key ? 'chip-on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTapSport"
+    >{{item.name}}</view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list">
+    <view wx:if="{{loading}}" class="hint">正在接入全球赛场…</view>
+    <view wx:elif="{{err}}" class="hint err">{{err}}</view>
+    <view wx:elif="{{!list.length}}" class="hint">这天没有符合条件的比赛，换个项目或日期看看</view>
+
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="item"
+      data-id="{{item.id}}"
+      bindtap="onTapItem"
+    >
+      <view class="it-l">
+        <text class="t mono">{{item.time}}</text>
+        <text class="rel">{{item.rel}}</text>
+      </view>
+      <view class="it-m">
+        <view class="meta">
+          <text class="dot" style="background:{{item.color}}"></text>
+          <text class="lg">{{item.league}}</text>
+          <text wx:if="{{item.state === 'in'}}" class="live">LIVE</text>
+        </view>
+        <view class="teams">
+          <text class="tm">{{item.home}}</text>
+          <text class="vs">vs</text>
+          <text class="tm">{{item.away}}</text>
+        </view>
+        <text class="ven">{{item.city}}{{item.venue ? ' · ' + item.venue : ''}}</text>
+      </view>
+      <view class="it-r">
+        <text class="sc mono {{item.state === 'in' ? 'sc-live' : ''}}">{{item.score || '—'}}</text>
+        <text class="st">{{item.stateText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot mono">数据源 ESPN · WTT · Flashscore</view>
+</view>

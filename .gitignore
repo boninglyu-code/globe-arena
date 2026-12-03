@@ -1,0 +1,8 @@
+# 设计/试用截图与临时素材（体积大，不入库）
+_src/
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+node_modules/
